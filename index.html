@@ -1410,4 +1410,22 @@ background=function(c,p){
   c.fillText('یحیائی/آموزگار ابتدایی/تایباد',p.w/2,p.h-10*scale);
   c.restore();
 };
+// Persistent on-screen teacher footer: the auto/workspace canvas can bypass background().
+const teacherFooterOverlay45=document.createElement('div');
+teacherFooterOverlay45.textContent='یحیائی/آموزگار ابتدایی/تایباد';
+Object.assign(teacherFooterOverlay45.style,{
+  position:'absolute',bottom:'12px',left:'50%',transform:'translateX(-50%)',
+  zIndex:'7',pointerEvents:'none',whiteSpace:'nowrap',direction:'rtl',
+  font:'14px Tahoma,Arial,sans-serif',fontWeight:'600',
+  color:'#6653a3',background:'rgba(255,255,255,.82)',
+  padding:'3px 10px',borderRadius:'8px',textAlign:'center'
+});
+stage.appendChild(teacherFooterOverlay45);
+const teacherFooterRenderBase45=render;
+render=function(){
+  teacherFooterOverlay45.style.color=pg()?.theme==='black'?'#d9f9e3':'#6653a3';
+  teacherFooterOverlay45.style.background=pg()?.theme==='black'?'rgba(38,60,55,.88)':'rgba(255,255,255,.82)';
+  teacherFooterRenderBase45();
+};
+
 </script></body></html>
